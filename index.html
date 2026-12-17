@@ -14,9 +14,9 @@
       --sidebar-bg:   #010409;
       --text:         #c9d1d9;
       --text-muted:   #8b949e;
-      --accent:       #58a6ff;
+      --accent:       #7aa2f7;
       --accent-green: #3fb950;
-      --accent-dim:   rgba(88, 166, 255, 0.12);
+      --accent-dim:   rgba(122, 162, 247, 0.12);
       --border:       #21262d;
       --card-bg:      #161b22;
       --font:         'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
@@ -58,7 +58,7 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 1.4rem;
       margin-bottom: 1rem;
-      color: var(--accent-green);
+      color: var(--accent);
       font-weight: 700;
       letter-spacing: -0.05em;
     }
@@ -279,7 +279,7 @@
       font-size: 0.68rem;
       color: var(--accent);
       background: var(--accent-dim);
-      border: 1px solid rgba(88, 166, 255, 0.2);
+      border: 1px solid rgba(122, 162, 247, 0.2);
       padding: 0.25rem 0.65rem;
       border-radius: 3px;
       transition: border-color 0.15s;
@@ -292,6 +292,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1rem;
+      margin-bottom: 3rem;
     }
 
     .project-card {
@@ -354,13 +355,32 @@
     .lang-dot.py     { background: #3572A5; }
     .lang-dot.ts     { background: #2b7489; }
     .lang-dot.rs     { background: #dea584; }
+    .lang-dot.docker { background: #2496ED; }
 
-    .star-count {
-      font-size: 0.62rem;
+    .star-badge img {
+      height: 18px;
+      display: block;
+    }
+
+    /* ── GITHUB STATS ── */
+    .stats-label {
+      font-size: 0.65rem;
       color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .github-stats {
       display: flex;
-      align-items: center;
-      gap: 0.25rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .github-stats img {
+      height: 155px;
+      border-radius: 6px;
+      display: block;
     }
 
     /* ── CONTACT ── */
@@ -398,7 +418,7 @@
     .contact-link:hover {
       border-color: var(--accent);
       color: var(--accent);
-      background: rgba(88, 166, 255, 0.04);
+      background: rgba(122, 162, 247, 0.04);
     }
 
     .contact-link .c-icon {
@@ -490,6 +510,8 @@
       section { padding: 3.5rem 0; }
       h2 { font-size: 1.5rem; }
       .projects-grid { grid-template-columns: 1fr; }
+      .github-stats { flex-direction: column; }
+      .github-stats img { height: auto; width: 100%; }
     }
   </style>
 </head>
@@ -501,7 +523,7 @@
       <div class="avatar">JR</div>
       <div>
         <div class="name">Jay Raines</div>
-        <div class="tagline">// full-stack developer</div>
+        <div class="tagline">// omnibus developer</div>
         <div class="sidebar-status">
           <span class="status-dot"></span>
           open to work
@@ -525,14 +547,14 @@
     <div class="sidebar-divider"></div>
 
     <div class="socials">
-      <a href="https://github.com/yourusername" target="_blank" rel="noopener">
-        ⌥ github.com/yourusername
+      <a href="https://github.com/jraines442" target="_blank" rel="noopener">
+        ⌥ github.com/jraines442
       </a>
-      <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">
-        ⌥ linkedin.com/in/yourusername
+      <a href="https://linkedin.com/in/jayraines" target="_blank" rel="noopener">
+        ⌥ linkedin.com/in/jayraines
       </a>
-      <a href="mailto:rainesjh@gmail.com">
-        ⌥ rainesjh@gmail.com
+      <a href="mailto:james.h.raines@outlook.com">
+        ⌥ james.h.raines@outlook.com
       </a>
     </div>
 
@@ -560,9 +582,9 @@
           <span class="line"><span class="prompt">❯</span> <span class="cmd">cat</span> profile.json</span>
           <span class="line output">{</span>
           <span class="line output">&nbsp;&nbsp;<span class="key">"name"</span>: <span class="val">"Jay Raines"</span>,</span>
-          <span class="line output">&nbsp;&nbsp;<span class="key">"role"</span>: <span class="val">"Full-Stack Developer"</span>,</span>
-          <span class="line output">&nbsp;&nbsp;<span class="key">"location"</span>: <span class="val">"San Francisco, CA"</span>,</span>
-          <span class="line output">&nbsp;&nbsp;<span class="key">"focus"</span>: <span class="val">["web apps", "APIs", "open source"]</span>,</span>
+          <span class="line output">&nbsp;&nbsp;<span class="key">"role"</span>: <span class="val">"omniBus DEVeloper"</span>,</span>
+          <span class="line output">&nbsp;&nbsp;<span class="key">"github"</span>: <span class="val">"jraines442"</span>,</span>
+          <span class="line output">&nbsp;&nbsp;<span class="key">"focus"</span>: <span class="val">["web apps", "AI tooling", "open source"]</span>,</span>
           <span class="line output">&nbsp;&nbsp;<span class="key">"available"</span>: <span class="val">true</span></span>
           <span class="line output">}</span>
         </div>
@@ -570,10 +592,11 @@
 
       <p class="about-prose">
         I build <strong>fast, minimal web applications</strong> with a focus on clean architecture
-        and great developer experience. I care deeply about the details — both in code and in UI.
+        and great developer experience. I care about the details — both in the code and in the UI.
         <br><br>
         Currently exploring the intersection of <strong>AI tooling and developer workflows</strong>.
-        When I'm not shipping, I'm contributing to open source or writing about things I've learned.
+        Always learning, always shipping. When I'm not building, I'm contributing to open source
+        or writing about what I've learned.
       </p>
 
       <div class="tags">
@@ -581,10 +604,10 @@
         <span class="tag">React</span>
         <span class="tag">Node.js</span>
         <span class="tag">Python</span>
-        <span class="tag">PostgreSQL</span>
-        <span class="tag">Docker</span>
-        <span class="tag">GraphQL</span>
         <span class="tag">Rust</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">GraphQL</span>
+        <span class="tag">Docker</span>
         <span class="tag">Linux</span>
         <span class="tag">Git</span>
       </div>
@@ -597,46 +620,66 @@
 
       <div class="projects-grid">
 
-        <a class="project-card" href="https://github.com/yourusername/project-one" target="_blank" rel="noopener">
-          <div class="project-icon">⚡</div>
-          <h3>project-one</h3>
-          <p>A blazing-fast CLI tool for scaffolding modern web projects with zero config. Supports React, Next.js, and Vite out of the box.</p>
+        <a class="project-card" href="https://github.com/jraines442/city-cube" target="_blank" rel="noopener">
+          <div class="project-icon">🏙️</div>
+          <h3>city-cube</h3>
+          <p>A modular data layer for urban infrastructure — aggregates city-level datasets into a unified, queryable cube for analysis and visualization.</p>
           <div class="card-footer">
             <div class="lang-badge"><span class="lang-dot ts"></span> TypeScript</div>
-            <div class="star-count">★ 142</div>
+            <div class="star-badge">
+              <img src="https://img.shields.io/github/stars/jraines442/city-cube?style=flat-square&color=3fb950&labelColor=161b22" alt="stars" />
+            </div>
           </div>
         </a>
 
-        <a class="project-card" href="https://github.com/yourusername/project-two" target="_blank" rel="noopener">
-          <div class="project-icon">🔍</div>
-          <h3>project-two</h3>
-          <p>An open-source REST API that aggregates and normalizes data from multiple sources. Built for speed with Redis caching and rate limiting.</p>
+        <a class="project-card" href="https://github.com/jraines442/X-one" target="_blank" rel="noopener">
+          <div class="project-icon">⚡</div>
+          <h3>X-one</h3>
+          <p>Blazing-fast CLI for scaffolding modern web projects with <strong style="color:var(--text);font-weight:500">zero config</strong>. React, Next.js, and Vite out of the box.</p>
           <div class="card-footer">
-            <div class="lang-badge"><span class="lang-dot py"></span> Python</div>
-            <div class="star-count">★ 87</div>
+            <div class="lang-badge"><span class="lang-dot ts"></span> TypeScript</div>
+            <div class="star-badge">
+              <img src="https://img.shields.io/github/stars/jraines442/X-one?style=flat-square&color=3fb950&labelColor=161b22" alt="stars" />
+            </div>
           </div>
         </a>
 
-        <a class="project-card" href="https://github.com/yourusername/project-three" target="_blank" rel="noopener">
-          <div class="project-icon">🧩</div>
-          <h3>project-three</h3>
-          <p>A lightweight component library with accessible, unstyled primitives. Drop-in support for any design system — 3kb gzipped.</p>
+        <a class="project-card" href="https://github.com/jraines442/cc3-foundation" target="_blank" rel="noopener">
+          <div class="project-icon">🏛️</div>
+          <h3>cc3-foundation</h3>
+          <p>"City in a Box" — an open-source platform helping small to mid-size cities standardize their infrastructure and applications.</p>
+          <div class="card-footer">
+            <div class="lang-badge"><span class="lang-dot docker"></span> Docker</div>
+            <div class="star-badge">
+              <img src="https://img.shields.io/github/stars/jraines442/cc3-foundation?style=flat-square&color=3fb950&labelColor=161b22" alt="stars" />
+            </div>
+          </div>
+        </a>
+
+        <a class="project-card" href="https://github.com/jraines442/cc3-board" target="_blank" rel="noopener">
+          <div class="project-icon">📋</div>
+          <h3>cc3-board</h3>
+          <p>Real-time operations dashboard for the cc3 ecosystem. Surfaces live city metrics, service status, and infrastructure health in one view.</p>
           <div class="card-footer">
             <div class="lang-badge"><span class="lang-dot js"></span> JavaScript</div>
-            <div class="star-count">★ 204</div>
+            <div class="star-badge">
+              <img src="https://img.shields.io/github/stars/jraines442/cc3-board?style=flat-square&color=3fb950&labelColor=161b22" alt="stars" />
+            </div>
           </div>
         </a>
 
-        <a class="project-card" href="https://github.com/yourusername/project-four" target="_blank" rel="noopener">
-          <div class="project-icon">🦀</div>
-          <h3>project-four</h3>
-          <p>A performant markdown parser and static site generator written in Rust. Generates a 100-page site in under 200ms.</p>
-          <div class="card-footer">
-            <div class="lang-badge"><span class="lang-dot rs"></span> Rust</div>
-            <div class="star-count">★ 61</div>
-          </div>
-        </a>
+      </div>
 
+      <div class="stats-label">github activity</div>
+      <div class="github-stats">
+        <img
+          src="https://github-readme-stats.vercel.app/api?username=jraines442&show_icons=true&theme=tokyonight&hide_border=true&bg_color=161b22&title_color=7aa2f7&icon_color=3fb950&text_color=8b949e"
+          alt="GitHub stats"
+        />
+        <img
+          src="https://github-readme-stats.vercel.app/api/top-langs/?username=jraines442&layout=compact&langs_count=6&theme=tokyonight&hide_border=true&bg_color=161b22&title_color=7aa2f7&text_color=8b949e"
+          alt="Top languages"
+        />
       </div>
     </section>
 
@@ -646,24 +689,24 @@
       <h2>Let's work together.</h2>
 
       <p class="contact-intro">
-        I'm currently <strong>open to new opportunities</strong> — whether that's full-time, contract,
+        I'm currently <strong>open to new opportunities</strong> — full-time, contract,
         or an interesting open-source collaboration. My inbox is always open.
       </p>
 
       <div class="contact-links">
-        <a class="contact-link" href="mailto:rainesjh@gmail.com">
+        <a class="contact-link" href="mailto:james.h.raines@outlook.com">
           <i class="c-icon">✉</i>
-          <span class="c-label">rainesjh@gmail.com</span>
+          <span class="c-label">james.h.raines@outlook.com</span>
           <span class="c-arrow">→</span>
         </a>
-        <a class="contact-link" href="https://github.com/yourusername" target="_blank" rel="noopener">
+        <a class="contact-link" href="https://github.com/jraines442" target="_blank" rel="noopener">
           <i class="c-icon">⌥</i>
-          <span class="c-label">github.com/yourusername</span>
+          <span class="c-label">github.com/jraines442</span>
           <span class="c-arrow">→</span>
         </a>
-        <a class="contact-link" href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">
+        <a class="contact-link" href="https://linkedin.com/in/jayraines" target="_blank" rel="noopener">
           <i class="c-icon">in</i>
-          <span class="c-label">linkedin.com/in/yourusername</span>
+          <span class="c-label">linkedin.com/in/jayraines</span>
           <span class="c-arrow">→</span>
         </a>
       </div>
@@ -672,7 +715,6 @@
   </main>
 
   <script>
-    // Active nav highlight on scroll
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.sidebar nav a');
 
